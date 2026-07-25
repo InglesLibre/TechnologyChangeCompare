@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technology and Change - AceLingua</title>
+  <style>
+    /* ===== AceLingua Color Palette (Red, Yellow, Blue) ===== */
+    :root {
+      --al-red: #ff0000;
+      --al-pure-red: #f70000;
+      --al-school-bus-yellow: #fdc20a;
+      --al-baltic-blue: #065e93;
+      --al-white: #ffffff;
+      --al-light-grey: #f0f2f5;
+      --al-warm-grey: #e8e0d5;
+      --al-cream: #fdfaf5;
+      --al-text-dark: #1a2a3a;
+      --al-text-medium: #4a5a6a;
+      --al-shadow: rgba(6, 94, 147, 0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: var(--al-baltic-blue);
+      color: var(--al-text-dark);
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .presentation-wrapper {
+      max-width: 1100px;
+      width: 100%;
+      background: var(--al-white);
+      border-radius: 24px;
+      box-shadow: 0 8px 30px var(--al-shadow);
+      padding: 30px 35px;
+      position: relative;
+    }
+
+    #slides { position: relative; min-height: 400px; }
+
+    .slide {
+      display: none;
+      animation: fadeIn 0.25s ease;
+      padding: 20px 30px;
+      background: var(--al-white);
+      border-radius: 16px;
+      color: var(--al-text-dark);
+    }
+    .slide.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Slide Number Badge ===== */
+    .slide-number {
+      display: inline-block;
+      background: var(--al-baltic-blue);
+      color: var(--al-white);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 2px 12px;
+      border-radius: 30px;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== Typography ===== */
+    .slide h1 {
+      font-size: 2.8rem;
+      color: var(--al-baltic-blue);
+      margin-bottom: 8px;
+    }
+    .slide h2 {
+      font-size: 2.2rem;
+      color: var(--al-baltic-blue);
+      border-bottom: 3px solid var(--al-school-bus-yellow);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .slide h3 {
+      font-size: 1.8rem;
+      color: var(--al-baltic-blue);
+      border-bottom: 3px solid var(--al-school-bus-yellow);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .slide h4 {
+      font-size: 1.3rem;
+      color: var(--al-baltic-blue);
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+    .slide p {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      margin-bottom: 10px;
+      color: var(--al-text-dark);
+    }
+    .slide ul, .slide ol {
+      margin-left: 20px;
+      margin-bottom: 10px;
+      line-height: 1.8;
+      color: var(--al-text-dark);
+    }
+    .slide li { font-size: 1.1rem; margin-bottom: 2px; }
+    .slide strong { color: var(--al-baltic-blue); }
+    .slide em { color: var(--al-red); font-style: italic; }
+
+    .slide table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+      background: var(--al-cream);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .slide table th {
+      background: var(--al-baltic-blue);
+      color: var(--al-white);
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 1.05rem;
+    }
+    .slide table td {
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--al-warm-grey);
+      color: var(--al-text-dark);
+      font-size: 1rem;
+    }
+    .slide table tr:last-child td { border-bottom: none; }
+
+    /* ===== Images ===== */
+    .slide img {
+      max-height: 220px;
+      width: auto;
+      margin: 10px auto;
+      border-radius: 12px;
+      border: 2px solid var(--al-school-bus-yellow);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      display: block;
+    }
+
+    /* ===== Cards & Boxes ===== */
+    .text-card {
+      background: var(--al-cream);
+      padding: 16px 20px;
+      border-radius: 12px;
+      border-left: 4px solid var(--al-baltic-blue);
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      max-height: 280px;
+      overflow-y: auto;
+      color: var(--al-text-dark);
+    }
+    .text-card strong { color: var(--al-baltic-blue); }
+
+    .tip-box {
+      background: var(--al-light-grey);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 0.95rem;
+      color: var(--al-text-medium);
+      border-left: 3px solid var(--al-school-bus-yellow);
+    }
+    .tip-box strong { color: var(--al-baltic-blue); }
+
+    .inductive-box {
+      background: #e6f0f5;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--al-school-bus-yellow);
+      margin: 10px 0;
+    }
+    .inductive-box strong { color: var(--al-baltic-blue); }
+
+    .highlight-box {
+      background: #e6f0f5;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--al-baltic-blue);
+      margin: 10px 0;
+    }
+    .highlight-box strong { color: var(--al-baltic-blue); }
+
+    .speaking-box {
+      background: var(--al-light-grey);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .speaking-box strong { color: var(--al-baltic-blue); }
+
+    .teacher-notes {
+      background: var(--al-cream);
+      padding: 20px 24px;
+      border-radius: 16px;
+      border: 2px solid var(--al-school-bus-yellow);
+    }
+    .teacher-notes h3 { border-bottom: 3px solid var(--al-school-bus-yellow); padding-bottom: 6px; }
+    .teacher-notes p, .teacher-notes li { color: var(--al-text-dark); }
+
+    /* ===== Word Formation ===== */
+    .wf-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .wf-item select, .wf-item input {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 2px solid var(--al-warm-grey);
+      font-family: inherit;
+      font-size: 1rem;
+      background: var(--al-white);
+      min-width: 140px;
+    }
+    .wf-item select.correct, .wf-item input.correct {
+      border-color: var(--al-baltic-blue);
+      background: #e6f0f5;
+    }
+    .wf-item select.incorrect, .wf-item input.incorrect {
+      border-color: var(--al-pure-red);
+      background: #fdd0d0;
+    }
+    .wf-item span {
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+    .wf-item .label-text {
+      font-weight: 600;
+      color: var(--al-baltic-blue);
+    }
+
+    /* ===== Suffix Matching ===== */
+    .suffix-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .suffix-item select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 2px solid var(--al-warm-grey);
+      font-family: inherit;
+      font-size: 1rem;
+      background: var(--al-white);
+      min-width: 120px;
+    }
+    .suffix-item select.correct {
+      border-color: var(--al-baltic-blue);
+      background: #e6f0f5;
+    }
+    .suffix-item select.incorrect {
+      border-color: var(--al-pure-red);
+      background: #fdd0d0;
+    }
+    .suffix-item span {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* ===== Article Gap ===== */
+    .article-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px 16px;
+      margin: 10px 0;
+    }
+    .article-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .article-item select {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 2px solid var(--al-warm-grey);
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: var(--al-white);
+      min-width: 100px;
+    }
+    .article-item select.correct {
+      border-color: var(--al-baltic-blue);
+      background: #e6f0f5;
+    }
+    .article-item select.incorrect {
+      border-color: var(--al-pure-red);
+      background: #fdd0d0;
+    }
+    .article-item span {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .article-item .gap-label {
+      font-weight: 600;
+      color: var(--al-baltic-blue);
+      min-width: 24px;
+    }
+
+    /* ===== Buttons ===== */
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+    .btn {
+      padding: 10px 28px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-check {
+      background: var(--al-baltic-blue);
+      color: var(--al-white);
+    }
+    .btn-check:hover { background: #044d7a; }
+    .btn-reset {
+      background: var(--al-pure-red);
+      color: var(--al-white);
+    }
+    .btn-reset:hover { background: #cc0000; }
+    .btn-nav {
+      background: var(--al-baltic-blue);
+      color: var(--al-white);
+      border: none;
+      padding: 10px 28px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 0 8px;
+      font-family: inherit;
+      font-weight: 600;
+    }
+    .btn-nav:hover { background: #044d7a; }
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .btn-nav:disabled:hover {
+      background: var(--al-baltic-blue);
+    }
+
+    /* ===== Navigation ===== */
+    .slide-nav {
+      margin-top: 20px;
+      text-align: center;
+      padding-top: 14px;
+      border-top: 2px solid var(--al-warm-grey);
+    }
+
+    /* ===== Feedback ===== */
+    .feedback-text {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: var(--al-text-dark);
+    }
+    .feedback-text .correct { color: var(--al-baltic-blue); font-weight: 600; }
+    .feedback-text .incorrect { color: var(--al-red); }
+
+    /* ===== CC License ===== */
+    .cc-license {
+      font-size: 0.85rem;
+      color: var(--al-text-medium);
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 2px solid var(--al-warm-grey);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+    .cc-license a {
+      color: var(--al-baltic-blue);
+      text-decoration: none;
+    }
+    .cc-license a:hover { text-decoration: underline; }
+    .cc-license img {
+      max-width: 1.5em;
+      max-height: 1.5em;
+      margin-left: 0.1em;
+      margin-right: 0.1em;
+      border: none;
+      display: inline;
+      vertical-align: middle;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 700px) {
+      .presentation-wrapper { padding: 16px; }
+      .slide { padding: 14px 18px; }
+      .slide h1 { font-size: 2rem; }
+      .slide h2 { font-size: 1.6rem; }
+      .slide p, .slide li, .wf-item span, .suffix-item span { font-size: 0.95rem; }
+      .slide img { max-height: 150px; }
+      .wf-item { flex-direction: column; align-items: stretch; }
+      .wf-item select, .wf-item input { min-width: auto; }
+      .suffix-item { flex-direction: column; align-items: stretch; }
+      .suffix-item select { min-width: auto; }
+      .article-grid { grid-template-columns: repeat(2, 1fr); }
+      .article-item select { min-width: 80px; font-size: 0.8rem; }
+      .btn-row { flex-direction: column; }
+      .btn { width: 100%; text-align: center; }
+      .cc-license { font-size: 0.7rem; }
+      .cc-license img { max-width: 1.2em; max-height: 1.2em; }
+      .slide-number { font-size: 0.7rem; }
+    }
+
+    @media (max-width: 480px) {
+      .article-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="presentation-wrapper">
+  <div id="slides">
+
+    <!-- ===== SLIDE 1: TITLE ===== -->
+    <section class="slide active">
+      <div class="slide-number">Slide 1</div>
+      <h1>Technology and Change</h1>
+      <h2 style="border-bottom: none; font-size: 1.8rem; color: var(--al-text-medium);">How Technology Changes Our Lives</h2>
+      <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/TechLife.png" alt="Technology and lifestyle concept">
+      <p style="font-size: 1.3rem; color: var(--al-text-medium);">B2 AceLingua</p>
+      <div style="background: var(--al-cream); padding: 16px 20px; border-radius: 12px; margin: 12px 0; border-left: 4px solid var(--al-baltic-blue);">
+        <p style="font-size: 1.1rem;"><strong>Aims:</strong></p>
+        <ul>
+          <li>Discuss technology and how it changes our lives</li>
+          <li>Review and practise comparative adjectives and as...as</li>
+          <li>Develop speaking skills for FCE (Parts 1-4)</li>
+          <li>Expand vocabulary related to technology and word formation</li>
+        </ul>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev" disabled>Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 2: SPEAKING PART 1 ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 2</div>
+      <h2>Speaking Part 1: Interview</h2>
+      <p style="font-size: 1.1rem; margin-bottom: 12px;">Work with a partner. Discuss the questions. Give full answers with reasons and examples.</p>
+      <div style="background: var(--al-cream); padding: 16px 20px; border-radius: 12px; border-left: 4px solid var(--al-school-bus-yellow);">
+        <ol style="font-size: 1.1rem; line-height: 1.8;">
+          <li><strong>How often do you change your phone?</strong></li>
+          <li><strong>What apps do you use the most?</strong></li>
+          <li><strong>How do you think your life will change in the next twelve months?</strong></li>
+          <li><strong>Talk about someone you know who has changed in some way in recent years.</strong></li>
+          <li><strong>What changes do you think should be made to your school, college or workplace?</strong></li>
+        </ol>
+      </div>
+      <div class="tip-box">
+        <p style="font-size: 1rem;"><strong>Tip:</strong> Use comparatives to discuss change: <em>"My phone is faster than my old one."</em></p>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 3: SPEAKING PART 2 ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 3</div>
+      <h2>Speaking Part 2: Long Turn</h2>
+      <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/RoboCup.png" alt="RoboCup robots playing football" style="max-height: 240px; width: auto; margin: 10px auto; border-radius: 12px; border: 2px solid var(--al-school-bus-yellow);">
+      <p style="font-size: 1.1rem; font-weight: 600; color: var(--al-baltic-blue); margin-bottom: 4px;">Student A:</p>
+      <p style="font-size: 1.1rem;">Compare the photographs and say what you think happens at this event.</p>
+      <p style="font-size: 1.1rem; font-weight: 600; color: var(--al-baltic-blue); margin-top: 8px; margin-bottom: 4px;">Student B:</p>
+      <p style="font-size: 1.1rem;">When your partner has finished, say which of the two activities you would rather watch.</p>
+      <div style="background: var(--al-light-grey); padding: 12px 16px; border-radius: 8px; margin: 10px 0;">
+        <p style="font-size: 1rem; color: var(--al-text-medium);"><strong>Useful language:</strong> <em>"In the first photo..., whereas in the second..."</em> / <em>"I would rather watch... because..."</em></p>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 4: WORD FORMATION 1 with Inductive Questions ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 4</div>
+      <h2>Word Formation: Nouns 1</h2>
+      <p style="font-size: 1.05rem; margin-bottom: 8px;">Write the correct noun form of the words in brackets. The asterisks (*) mark where the nouns should go.</p>
+      <div id="wfNouns1" style="background: var(--al-cream); padding: 16px 20px; border-radius: 12px; border-left: 4px solid var(--al-baltic-blue); margin-bottom: 10px;"></div>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkWF1">Check Answers</button>
+        <button class="btn btn-reset" id="resetWF1">Reset</button>
+      </div>
+      <div class="feedback-text" id="wf1Feedback"></div>
+
+      <!-- Inductive Follow-up Questions -->
+      <div class="inductive-box">
+        <p style="font-weight: 600; color: var(--al-baltic-blue); font-size: 1.05rem;">Inductive Questions</p>
+        <ol style="font-size: 1rem; line-height: 1.7; margin-left: 18px;">
+          <li>What suffixes did you add to form these nouns? (e.g., compete → competition)</li>
+          <li>How do you know which suffix to use? What patterns can you see?</li>
+          <li>Why do some words change spelling when adding a suffix? (e.g., develop → development)</li>
+        </ol>
+      </div>
+
+      <div class="speaking-box">
+        <p style="font-size: 1rem;"><strong>Speaking:</strong> With a partner, think of three more words that follow the same suffix patterns as the ones in the exercise.</p>
+      </div>
+
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 5: SUFFIXES with Inductive Questions ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 5</div>
+      <h2>Word Formation: Suffixes</h2>
+      <p style="font-size: 1.05rem; margin-bottom: 8px;">Use the suffixes in the box to create nouns from the words in each group. The same suffix is required for all four words.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; background: var(--al-light-grey); padding: 10px 14px; border-radius: 8px;">
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">-ance</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">-ation</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">-ence</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">-ion</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">-ity</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">-ness</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">-ment</span>
+      </div>
+      <div id="wfSuffixes"></div>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkSuffixes">Check Answers</button>
+        <button class="btn btn-reset" id="resetSuffixes">Reset</button>
+      </div>
+      <div class="feedback-text" id="suffixFeedback"></div>
+
+      <!-- Inductive Follow-up Questions -->
+      <div class="inductive-box">
+        <p style="font-weight: 600; color: var(--al-baltic-blue); font-size: 1.05rem;">Inductive Questions</p>
+        <ol style="font-size: 1rem; line-height: 1.7; margin-left: 18px;">
+          <li>Which suffix did you choose for each group? What do the words in each group have in common?</li>
+          <li>How does the meaning of the word change when you add the suffix?</li>
+          <li>Can you think of any other words that use the same suffixes?</li>
+        </ol>
+      </div>
+
+      <div class="speaking-box">
+        <p style="font-size: 1rem;"><strong>Speaking:</strong> In pairs, take turns saying a base word and your partner says the noun form with the correct suffix. For example: <em>"enjoy"</em> → <em>"enjoyment"</em></p>
+      </div>
+
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 6: WORD FORMATION 3 ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 6</div>
+      <h2>Word Formation: Nouns 3</h2>
+      <p style="font-size: 1.05rem; margin-bottom: 8px;">Use the word given in capitals to form a noun that fits in the gap. You may need to use a plural form.</p>
+      <div id="wfNouns3"></div>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkWF3">Check Answers</button>
+        <button class="btn btn-reset" id="resetWF3">Reset</button>
+      </div>
+      <div class="feedback-text" id="wf3Feedback"></div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 7: VOCABULARY TECHNOLOGY ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 7</div>
+      <h2>Vocabulary: Technology</h2>
+      <p style="font-size: 1.05rem; margin-bottom: 8px;">Look at the choices below. Which, if any, of the alternatives do you do? Which do you prefer doing? Give reasons for your answers.</p>
+      <div style="background: var(--al-cream); padding: 16px 20px; border-radius: 12px; border-left: 4px solid var(--al-school-bus-yellow);">
+        <ul style="font-size: 1.05rem; line-height: 1.8;">
+          <li><strong>Call people using</strong> a landline, smartphone, tablet, laptop or desktop computer</li>
+          <li><strong>Communicate with people via</strong> email, text or social media</li>
+          <li><strong>Use</strong> predictive text, abbreviations or whole words when messaging</li>
+          <li><strong>Access the internet via</strong> smartphone, tablet, laptop, desktop or other device</li>
+          <li><strong>Comment on</strong> posts, threads, blogs or photos</li>
+          <li><strong>Share</strong> memes, GIFs or links on social media</li>
+          <li><strong>Use</strong> a headset or chat to communicate with other players when gaming</li>
+          <li><strong>Take photos with</strong> a camera, phone, tablet or other device</li>
+        </ul>
+      </div>
+      <div class="tip-box">
+        <p style="font-size: 1rem;"><strong>Tip:</strong> Use comparatives when giving reasons: <em>"I prefer texting because it's quicker than calling."</em></p>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 8: COMPARATIVE ADJECTIVES with Inductive Questions ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 8</div>
+      <h2>Grammar: Comparative Adjectives</h2>
+      <div style="background: var(--al-cream); padding: 16px 20px; border-radius: 12px; border-left: 4px solid var(--al-baltic-blue); font-size: 1.05rem; line-height: 1.8; margin-bottom: 10px;">
+        <p style="font-weight: 600; color: var(--al-baltic-blue); font-size: 1rem;">Digital Detox</p>
+        <p>I decided to try a digital detox for one week. It was <strong>harder</strong> than I expected. My phone is <strong>lighter</strong> than my laptop, but it feels <strong>heavier</strong> when I use it all day. Social media is <strong>more addictive</strong> than I thought. Life without constant notifications is <strong>calmer</strong> and <strong>more peaceful</strong>. I also found that I was <strong>more productive</strong> at work. However, staying in touch with friends was <strong>more difficult</strong>. In the end, I decided that moderation is <strong>better</strong> than complete disconnection.</p>
+      </div>
+      <div style="background: var(--al-light-grey); padding: 12px 16px; border-radius: 8px; margin: 10px 0;">
+        <p style="font-size: 1rem;"><strong>Form:</strong></p>
+        <ul style="font-size: 1rem;">
+          <li><strong>One syllable:</strong> <em>hard</em> → <em>harder</em></li>
+          <li><strong>Two syllables ending -y:</strong> <em>heavy</em> → <em>heavier</em></li>
+          <li><strong>Two+ syllables:</strong> <em>addictive</em> → <em>more addictive</em></li>
+          <li><strong>Irregular:</strong> <em>good</em> → <em>better</em></li>
+        </ul>
+      </div>
+
+      <!-- Inductive Follow-up Questions -->
+      <div class="inductive-box">
+        <p style="font-weight: 600; color: var(--al-baltic-blue); font-size: 1.05rem;">Inductive Questions</p>
+        <ol style="font-size: 1rem; line-height: 1.7; margin-left: 18px;">
+          <li>Look at the bold words in the text. Which are one-syllable adjectives? Which are longer?</li>
+          <li>How do we form comparatives for one-syllable adjectives? For longer adjectives?</li>
+          <li>Why is <em>better</em> irregular? What other irregular comparatives do you know?</li>
+        </ol>
+      </div>
+
+      <div class="speaking-box">
+        <p style="font-size: 1rem;"><strong>Speaking:</strong> In pairs, compare your phone and your laptop (or two devices you use). Use at least three comparatives.</p>
+      </div>
+
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 9: SPEAKING COMPARATIVES ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 9</div>
+      <h2>Speaking: Comparatives</h2>
+      <p style="font-size: 1.05rem; margin-bottom: 8px;">Write down one example for each of the following:</p>
+      <div style="background: var(--al-cream); padding: 12px 16px; border-radius: 8px; margin-bottom: 10px;">
+        <ul style="font-size: 1.05rem; line-height: 1.8;">
+          <li><strong>The best type of pet</strong></li>
+          <li><strong>The best smartphone</strong></li>
+          <li><strong>Your favourite singer or band</strong></li>
+          <li><strong>A film you really enjoyed</strong></li>
+          <li><strong>A sportsman or woman you admire</strong></li>
+          <li><strong>A favourite holiday destination</strong></li>
+        </ul>
+      </div>
+      <div style="background: var(--al-light-grey); padding: 14px 18px; border-radius: 8px; border-left: 4px solid var(--al-school-bus-yellow);">
+        <p style="font-size: 1.05rem;"><strong>Task:</strong> Work in small groups. Try to persuade the other members of your group that your choices are better than theirs.</p>
+        <p style="font-size: 1rem; color: var(--al-text-medium); margin-top: 4px;"><em>"My choice is better because..."</em> / <em>"It's more... than..."</em></p>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 10: AS...AS with Inductive Questions ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 10</div>
+      <h2>Grammar: as...as</h2>
+      <div style="background: var(--al-cream); padding: 16px 20px; border-radius: 12px; border-left: 4px solid var(--al-baltic-blue); font-size: 1.05rem; line-height: 1.8; margin-bottom: 10px;">
+        <p style="font-weight: 600; color: var(--al-baltic-blue); font-size: 1rem;">Technology in Education</p>
+        <p>Technology in education is changing rapidly. Online courses are now <strong>as effective as</strong> traditional classes for many students. Tablets are not <strong>as expensive as</strong> they used to be. However, not all schools are <strong>as well-equipped as</strong> others. For some students, learning online is <strong>as engaging as</strong> being in a classroom. Others find that they are not <strong>as motivated as</strong> they are in person. The key is to make technology <strong>as accessible as</strong> possible for all learners.</p>
+      </div>
+      <div style="background: var(--al-light-grey); padding: 12px 16px; border-radius: 8px; margin: 10px 0;">
+        <p style="font-size: 1rem;"><strong>Form:</strong></p>
+        <ul style="font-size: 1rem;">
+          <li><strong>as + adjective + as</strong> = equal: <em>as effective as</em></li>
+          <li><strong>not as + adjective + as</strong> = less than: <em>not as expensive as</em></li>
+        </ul>
+      </div>
+
+      <!-- Inductive Follow-up Questions -->
+      <div class="inductive-box">
+        <p style="font-weight: 600; color: var(--al-baltic-blue); font-size: 1.05rem;">Inductive Questions</p>
+        <ol style="font-size: 1rem; line-height: 1.7; margin-left: 18px;">
+          <li>Look at the bold phrases in the text. What structure do they all share?</li>
+          <li>What does <em>as...as</em> mean? What does <em>not as...as</em> mean?</li>
+          <li>Can you think of any situations in your life where two things are equal or not equal?</li>
+        </ol>
+      </div>
+
+      <div class="speaking-box">
+        <p style="font-size: 1rem;"><strong>Speaking:</strong> In pairs, compare two things that are equal and two things that are not equal. For example: <em>"My smartphone is as expensive as my friend's."</em> / <em>"My laptop is not as fast as my desktop."</em></p>
+      </div>
+
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 11: AS...AS PRACTICE ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 11</div>
+      <h2>as...as Practice</h2>
+      <p style="font-size: 1.05rem; margin-bottom: 8px;">Complete the sentences with as...as and the adjective in brackets.</p>
+      <div id="asAsPractice"></div>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkAsAs">Check Answers</button>
+        <button class="btn btn-reset" id="resetAsAs">Reset</button>
+      </div>
+      <div class="feedback-text" id="asAsFeedback"></div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 12: SPEAKING PART 3 ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 12</div>
+      <h2>Speaking Part 3: Discussion</h2>
+      <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/SPeakingPart3tech.png" alt="Changes over the last century - discussion prompt">
+      <div style="background: var(--al-light-grey); padding: 16px 20px; border-radius: 12px; margin: 10px 0;">
+        <p style="font-size: 1.1rem;"><strong>Task:</strong> Your class has decided to do a project on changes and developments over the last century. Talk with your partner about some of the changes that have taken place in the different areas of our lives below.</p>
+      </div>
+      <div style="background: var(--al-cream); padding: 12px 16px; border-radius: 8px; border-left: 4px solid var(--al-school-bus-yellow);">
+        <p style="font-size: 1.05rem;"><strong>Areas to discuss:</strong></p>
+        <ul>
+          <li>Free time and entertainment</li>
+          <li>Communication</li>
+          <li>Education</li>
+          <li>Travel and transport</li>
+          <li>Medicine and healthcare</li>
+        </ul>
+      </div>
+      <div class="tip-box">
+        <p style="font-size: 1rem;"><strong>Useful language:</strong> <em>"The most significant change has been..."</em> / <em>"Compared to the past, we now have..."</em></p>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 13: ARTICLES ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 13</div>
+      <h2>Reading: A Century of Change</h2>
+      <div style="background: var(--al-cream); padding: 14px 18px; border-radius: 8px; font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px; max-height: none; overflow: visible;">
+        <p style="font-weight: 600; color: var(--al-baltic-blue);">A CENTURY OF CHANGE</p>
+        <p>Since (0) <strong>the</strong> beginning of the last century there have been enormous changes in the way (1) <span class="article-gap">_____</span> people live. (2) <span class="article-gap">_____</span> world has become a much smaller place and (3) <span class="article-gap">_____</span> life is much faster.</p>
+        <p>In the first half of the twentieth century, (4) <span class="article-gap">_____</span> horse was gradually replaced by (5) <span class="article-gap">_____</span> motor car as (6) <span class="article-gap">_____</span> most popular form of transport. One hundred years ago, air travel was still in its infancy; now there are around 100,000 commercial flights (7) <span class="article-gap">_____</span> day worldwide. In the 1940s, (8) <span class="article-gap">_____</span> steam trains were still a common sight on the world's railways. They have now all but disappeared from mainline routes and in several countries electric-powered high-speed trains can be seen racing across (9) <span class="article-gap">_____</span> countryside at around 300 kilometres (10) <span class="article-gap">_____</span> hour.</p>
+        <p>And (11) <span class="article-gap">_____</span> information travels faster, too, thanks to developments in information technology, telecommunications and mass media. Having your own computer at (12) <span class="article-gap">_____</span> home was almost unheard of in 1970, but just forty years later in 2010 there were over (13) <span class="article-gap">_____</span> billion personal computers in use worldwide. Now, however, smartphones have taken over as the world's favourite computing device. (14) <span class="article-gap">_____</span> telephone was already fairly widely in use by 1920, with some twenty million installed in the United States alone. But who could have predicted that a century later over half the world's population would own (15) <span class="article-gap">_____</span> mobile device that could do everything a telephone can and much more besides?</p>
+      </div>
+      <div id="articlesActivity" class="article-grid"></div>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkArticles">Check Answers</button>
+        <button class="btn btn-reset" id="resetArticles">Reset</button>
+      </div>
+      <div class="feedback-text" id="articlesFeedback"></div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 14: WRITING ESSAY ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 14</div>
+      <h2>Writing Part 1: Essay</h2>
+      <div style="background: var(--al-light-grey); padding: 16px 20px; border-radius: 12px; margin-bottom: 12px;">
+        <p style="font-size: 1.05rem;"><strong>Prompt:</strong> Your English class has been discussing the effect of technology on sport. Your English teacher has asked you to write an essay.</p>
+        <p style="font-size: 1.1rem; font-weight: 600; color: var(--al-baltic-blue); margin: 8px 0;">Has technology made a positive contribution to sport today?</p>
+        <p style="font-size: 1rem;"><strong>Write about:</strong></p>
+        <ol style="font-size: 1rem; line-height: 1.6;">
+          <li>the use of technology to improve performance</li>
+          <li>the use of technology in refereeing decisions</li>
+          <li>your own idea</li>
+        </ol>
+      </div>
+      <div style="background: var(--al-cream); padding: 14px 18px; border-radius: 8px; border-left: 4px solid var(--al-school-bus-yellow);">
+        <p style="font-size: 1.05rem;"><strong>Brainstorming:</strong></p>
+        <ul style="font-size: 1rem; line-height: 1.6;">
+          <li>What are the positive effects of technology on sport?</li>
+          <li>Are there any negative effects?</li>
+          <li>What is your own opinion?</li>
+          <li>Plan your essay: Introduction, 3 body paragraphs, Conclusion</li>
+        </ul>
+      </div>
+      <div class="tip-box">
+        <p style="font-size: 1rem;"><strong>Useful language:</strong> <em>"On balance..."</em> / <em>"While it is true that..."</em> / <em>"In conclusion..."</em></p>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 15: TEACHER NOTES ===== -->
+    <section class="slide teacher-notes">
+      <div class="slide-number">Slide 15</div>
+      <h3>Technology and Change - Teacher Notes</h3>
+      <h4>Aims</h4>
+      <ul>
+        <li>Discuss technology and how it changes our lives</li>
+        <li>Review and practise comparative adjectives and as...as</li>
+        <li>Develop speaking skills for FCE (Parts 1-4)</li>
+        <li>Expand vocabulary related to technology and word formation</li>
+      </ul>
+      <h4>Timing</h4>
+      <p>120 minutes (2 hours)</p>
+      <h4>Procedure</h4>
+      <ol>
+        <li><strong>Introduction and Speaking Part 1 (12 min):</strong> Students answer interview questions in pairs. Elicit full answers.</li>
+        <li><strong>Speaking Part 2 (10 min):</strong> Students compare RoboCup photos. Monitor and provide useful language.</li>
+        <li><strong>Word Formation 1 (8 min):</strong> Students complete gap-fill individually. Check answers in pairs. Discuss inductive questions.</li>
+        <li><strong>Word Formation Suffixes (10 min):</strong> Students match suffixes to word groups. Check answers. Discuss inductive questions.</li>
+        <li><strong>Word Formation 3 (8 min):</strong> Students complete text with noun forms. Check answers.</li>
+        <li><strong>Vocabulary Technology (8 min):</strong> Students discuss preferences in small groups.</li>
+        <li><strong>Grammar Comparatives (8 min):</strong> Introduce form and use. Highlight in reading. Discuss inductive questions and speaking task.</li>
+        <li><strong>Speaking Comparatives (12 min):</strong> Students choose favourites and persuade group.</li>
+        <li><strong>Grammar as...as (8 min):</strong> Introduce form and use. Highlight in reading. Discuss inductive questions and speaking task.</li>
+        <li><strong>as...as Practice (8 min):</strong> Complete transformation exercises.</li>
+        <li><strong>Speaking Part 3 (10 min):</strong> Discuss changes over the last century.</li>
+        <li><strong>Articles (10 min):</strong> Complete gap-fill with a/an/the.</li>
+        <li><strong>Writing Essay Brainstorm (8 min):</strong> Plan essay on technology and sport.</li>
+      </ol>
+      <h4>Answers</h4>
+      <p><strong>Word Formation 1 (Slide 4):</strong> 1-competition, 2-performance, 3-entertainment, 4-developments, 5-instructions</p>
+      <p><strong>Suffixes (Slide 5):</strong> 1-ment, 2-ity, 3-ance, 4-ness, 5-ation, 6-ence</p>
+      <p><strong>Word Formation 3 (Slide 6):</strong> 1-collection, 2-similarities, 3-thickness, 4-activities, 5-payment, 6-permission, 7-generosity, 8-decisions, 9-disappointment</p>
+      <p><strong>as...as (Slide 11):</strong> 1-as effective as, 2-as expensive as, 3-as motivated as, 4-as reliable as, 5-as fast as</p>
+      <p><strong>Articles (Slide 13):</strong> 1-Ø, 2-The, 3-Ø, 4-the, 5-the, 6-the, 7-a, 8-Ø, 9-the, 10-an, 11-Ø, 12-Ø, 13-a, 14-The, 15-a</p>
+      <h4>Checking Questions</h4>
+      <ul>
+        <li>How do we form comparative adjectives?</li>
+        <li>When do we use as...as?</li>
+        <li>What is the difference between comparative and as...as?</li>
+        <li>What noun suffixes do you remember?</li>
+        <li>When do we use a/an/the?</li>
+      </ul>
+      <h4>Likely Errors</h4>
+      <ul>
+        <li>Using "more better" instead of "better"</li>
+        <li>Confusing as...as with so...as</li>
+        <li>Using superlatives instead of comparatives</li>
+        <li>Spelling errors in noun formation</li>
+        <li>Article errors with singular/plural</li>
+      </ul>
+      <h4>Extension Ideas</h4>
+      <ul>
+        <li>Write the full essay for homework</li>
+        <li>Research and present on a specific technological development</li>
+        <li>Debate: Is technology making our lives better or worse?</li>
+      </ul>
+
+      <!-- ===== CC LICENSE ===== -->
+      <div class="cc-license">
+        <a href="https://example.com">ESL Classroom resources</a> © 1999 by <a href="https://example.com">InglesLibrePe@gmail.com</a> is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International</a>
+        <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="Creative Commons">
+        <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="Attribution">
+        <img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="ShareAlike">
+      </div>
+
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next" disabled>Next</button>
+      </div>
+    </section>
+
+  </div><!-- end #slides -->
+</div><!-- end .presentation-wrapper -->
+
+<script>
+  (function() {
+    // ===== SLIDE NAVIGATION =====
+    function initNavigation() {
+      var slides = document.querySelectorAll('.slide');
+      var total = slides.length;
+      var current = 0;
+      slides.forEach(function(s, i) { if (s.classList.contains('active')) current = i; });
+
+      function goTo(index) {
+        if (index < 0 || index >= total) return;
+        slides.forEach(function(s) { s.classList.remove('active'); });
+        slides[index].classList.add('active');
+        current = index;
+        var prevBtns = document.querySelectorAll('.slide-prev');
+        var nextBtns = document.querySelectorAll('.slide-next');
+        prevBtns.forEach(function(b) { b.disabled = (current === 0); });
+        nextBtns.forEach(function(b) { b.disabled = (current === total - 1); });
+      }
+
+      document.querySelectorAll('.slide-prev').forEach(function(b) {
+        b.addEventListener('click', function(e) {
+          e.stopPropagation();
+          if (current > 0) goTo(current - 1);
+        });
+      });
+      document.querySelectorAll('.slide-next').forEach(function(b) {
+        b.addEventListener('click', function(e) {
+          e.stopPropagation();
+          if (current < total - 1) goTo(current + 1);
+        });
+      });
+      var prevBtns = document.querySelectorAll('.slide-prev');
+      var nextBtns = document.querySelectorAll('.slide-next');
+      prevBtns.forEach(function(b) { b.disabled = (current === 0); });
+      nextBtns.forEach(function(b) { b.disabled = (current === total - 1); });
+    }
+
+    // ===== WORD FORMATION 1 =====
+    function initWF1() {
+      var container = document.getElementById('wfNouns1');
+      var correctAnswers = ['competition', 'performance', 'entertainment', 'developments', 'instructions'];
+      var selects = [];
+
+      container.innerHTML = '';
+
+      var simplifiedSentences = [
+        { text: 'The * is usually organised in a different country every year.', correct: 'competition' },
+        { text: 'And that can be anything from storytelling to a dance or a theatre *.', correct: 'performance' },
+        { text: 'It\'s good * and a great way for the public to learn about the latest * in robot technology.', correct: ['entertainment', 'developments'] },
+        { text: 'The robots have to follow their designers\' spoken *.', correct: 'instructions' }
+      ];
+
+      simplifiedSentences.forEach(function(item) {
+        if (Array.isArray(item.correct)) {
+          var parts = item.text.split('*');
+          for (var i = 0; i < parts.length - 1; i++) {
+            var wrapper = document.createElement('div');
+            wrapper.className = 'wf-item';
+
+            var textSpan = document.createElement('span');
+            var textToShow = (parts[i] || '').trim();
+            if (textToShow) {
+              textSpan.innerHTML = textToShow + ' ';
+            }
+            wrapper.appendChild(textSpan);
+
+            var select = document.createElement('select');
+            select.id = 'wf1_' + (selects.length);
+
+            var opt = document.createElement('option');
+            opt.value = '';
+            opt.textContent = 'Select...';
+            select.appendChild(opt);
+
+            var shuffled = correctAnswers.slice();
+            for (var j = shuffled.length - 1; j > 0; j--) {
+              var k = Math.floor(Math.random() * (j + 1));
+              var temp = shuffled[j];
+              shuffled[j] = shuffled[k];
+              shuffled[k] = temp;
+            }
+
+            shuffled.forEach(function(word) {
+              var opt2 = document.createElement('option');
+              opt2.value = word;
+              opt2.textContent = word;
+              select.appendChild(opt2);
+            });
+
+            selects.push(select);
+            wrapper.appendChild(select);
+
+            var nextText = parts[i + 1] || '';
+            nextText = nextText.replace(/\(.*\)/, '').trim();
+            if (nextText) {
+              var afterSpan = document.createElement('span');
+              afterSpan.innerHTML = ' ' + nextText;
+              wrapper.appendChild(afterSpan);
+            }
+
+            container.appendChild(wrapper);
+          }
+        } else {
+          var parts = item.text.split('*');
+          var wrapper = document.createElement('div');
+          wrapper.className = 'wf-item';
+
+          var textSpan = document.createElement('span');
+          textSpan.innerHTML = (parts[0] || '');
+          wrapper.appendChild(textSpan);
+
+          var select = document.createElement('select');
+          select.id = 'wf1_' + (selects.length);
+
+          var opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = 'Select...';
+          select.appendChild(opt);
+
+          var shuffled = correctAnswers.slice();
+          for (var j = shuffled.length - 1; j > 0; j--) {
+            var k = Math.floor(Math.random() * (j + 1));
+            var temp = shuffled[j];
+            shuffled[j] = shuffled[k];
+            shuffled[k] = temp;
+          }
+
+          shuffled.forEach(function(word) {
+            var opt2 = document.createElement('option');
+            opt2.value = word;
+            opt2.textContent = word;
+            select.appendChild(opt2);
+          });
+
+          selects.push(select);
+          wrapper.appendChild(select);
+
+          if (parts.length > 1) {
+            var afterSpan = document.createElement('span');
+            afterSpan.innerHTML = ' ' + (parts[1] || '').replace(/\(.*\)/, '');
+            wrapper.appendChild(afterSpan);
+          }
+
+          container.appendChild(wrapper);
+        }
+      });
+
+      var orderedCorrect = ['competition', 'performance', 'entertainment', 'developments', 'instructions'];
+
+      document.getElementById('checkWF1').addEventListener('click', function() {
+        var correct = 0;
+        selects.forEach(function(sel, idx) {
+          if (sel.value === orderedCorrect[idx]) {
+            correct++;
+            sel.className = 'correct';
+          } else {
+            sel.className = 'incorrect';
+          }
+        });
+        var fb = document.getElementById('wf1Feedback');
+        fb.innerHTML = '<p>You got <strong>' + correct + '</strong> out of 5 correct.</p>';
+        fb.style.display = 'block';
+        if (correct === 5) {
+          fb.innerHTML += '<p style="color:#065e93;font-weight:600;">Perfect!</p>';
+        }
+      });
+
+      document.getElementById('resetWF1').addEventListener('click', function() {
+        selects.forEach(function(sel) {
+          sel.value = '';
+          sel.className = '';
+        });
+        document.getElementById('wf1Feedback').innerHTML = '';
+        document.getElementById('wf1Feedback').style.display = 'none';
+      });
+    }
+
+    // ===== SUFFIXES =====
+    function initSuffixes() {
+      var container = document.getElementById('wfSuffixes');
+      var groups = [
+        { words: 'enjoy, treat, govern, argue', correct: '-ment' },
+        { words: 'original, popular, major, able', correct: '-ity' },
+        { words: 'appear, assist, annoy, tolerate', correct: '-ance' },
+        { words: 'sad, weak, careless, lonely', correct: '-ness' },
+        { words: 'inform, resign, present, explain', correct: '-ation' },
+        { words: 'differ, exist, depend, obey', correct: '-ence' }
+      ];
+      var options = ['-ance', '-ation', '-ence', '-ion', '-ity', '-ness', '-ment'];
+      var selects = [];
+
+      container.innerHTML = '';
+
+      groups.forEach(function(group, idx) {
+        var wrapper = document.createElement('div');
+        wrapper.className = 'suffix-item';
+
+        var num = document.createElement('span');
+        num.textContent = (idx + 1) + '. ';
+        num.style.fontWeight = '600';
+        num.style.color = 'var(--al-baltic-blue)';
+        wrapper.appendChild(num);
+
+        var words = document.createElement('span');
+        words.textContent = group.words;
+        wrapper.appendChild(words);
+
+        var select = document.createElement('select');
+        select.id = 'suffix_' + idx;
+        var opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Select...';
+        select.appendChild(opt);
+
+        var shuffled = options.slice();
+        for (var j = shuffled.length - 1; j > 0; j--) {
+          var k = Math.floor(Math.random() * (j + 1));
+          var temp = shuffled[j];
+          shuffled[j] = shuffled[k];
+          shuffled[k] = temp;
+        }
+
+        shuffled.forEach(function(suf) {
+          var opt2 = document.createElement('option');
+          opt2.value = suf;
+          opt2.textContent = suf;
+          select.appendChild(opt2);
+        });
+
+        selects.push(select);
+        wrapper.appendChild(select);
+        container.appendChild(wrapper);
+      });
+
+      var correctAnswers = ['-ment', '-ity', '-ance', '-ness', '-ation', '-ence'];
+
+      document.getElementById('checkSuffixes').addEventListener('click', function() {
+        var correct = 0;
+        selects.forEach(function(sel, idx) {
+          if (sel.value === correctAnswers[idx]) {
+            correct++;
+            sel.className = 'correct';
+          } else {
+            sel.className = 'incorrect';
+          }
+        });
+        var fb = document.getElementById('suffixFeedback');
+        fb.innerHTML = '<p>You got <strong>' + correct + '</strong> out of 6 correct.</p>';
+        fb.style.display = 'block';
+        if (correct === 6) {
+          fb.innerHTML += '<p style="color:#065e93;font-weight:600;">Perfect!</p>';
+        }
+      });
+
+      document.getElementById('resetSuffixes').addEventListener('click', function() {
+        selects.forEach(function(sel) {
+          sel.value = '';
+          sel.className = '';
+        });
+        document.getElementById('suffixFeedback').innerHTML = '';
+        document.getElementById('suffixFeedback').style.display = 'none';
+      });
+    }
+
+    // ===== WORD FORMATION 3 =====
+    function initWF3() {
+      var container = document.getElementById('wfNouns3');
+      var correctAnswers = ['collection', 'similarities', 'thickness', 'activities', 'payment', 'permission', 'generosity', 'decisions', 'disappointment'];
+      var sentences = [
+        'Carla could not hide her amusement at the sight of her father\'s first-ever laptop. He had quite a <span class="label-text">_____</span> (COLLECT) of what he called "technological antiques".',
+        'It had plenty of <span class="label-text">_____</span> (SIMILAR) to her own model, but it was the weight and <span class="label-text">_____</span> (THICK) of it that caused her to smile.',
+        'One of the many <span class="label-text">_____</span> (ACTIVE) during our Science Week is a trip to the Technology Museum.',
+        'A single <span class="label-text">_____</span> (PAY) of £15 should be made by Friday, 7 October.',
+        'Please also sign the attached <span class="label-text">_____</span> (PERMIT) form giving permission for your child to attend.',
+        'Aunt Gwen\'s <span class="label-text">_____</span> (GENEROUS) on birthdays was unquestionable but it had to be said that most of her present-buying <span class="label-text">_____</span> (DECIDE) were not the best.',
+        'Prepared for <span class="label-text">_____</span> (DISAPPOINT), Paul unwrapped her gift and was amazed to find a top-of-the-range smartphone.'
+      ];
+      var allAnswers = ['collection', 'similarities', 'thickness', 'activities', 'payment', 'permission', 'generosity', 'decisions', 'disappointment'];
+      var selects = [];
+
+      container.innerHTML = '';
+
+      var blankAnswers = ['collection', 'similarities', 'thickness', 'activities', 'payment', 'permission', 'generosity', 'decisions', 'disappointment'];
+      var blankIndex = 0;
+
+      sentences.forEach(function(sentence) {
+        var parts = sentence.split('<span class="label-text">_____</span>');
+        var wrapper = document.createElement('div');
+        wrapper.className = 'wf-item';
+
+        var span1 = document.createElement('span');
+        span1.innerHTML = parts[0];
+        wrapper.appendChild(span1);
+
+        var select = document.createElement('select');
+        select.id = 'wf3_' + blankIndex;
+
+        var opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Select...';
+        select.appendChild(opt);
+
+        var shuffled = allAnswers.slice();
+        for (var j = shuffled.length - 1; j > 0; j--) {
+          var k = Math.floor(Math.random() * (j + 1));
+          var temp = shuffled[j];
+          shuffled[j] = shuffled[k];
+          shuffled[k] = temp;
+        }
+
+        shuffled.forEach(function(word) {
+          var opt2 = document.createElement('option');
+          opt2.value = word;
+          opt2.textContent = word;
+          select.appendChild(opt2);
+        });
+
+        selects.push(select);
+        wrapper.appendChild(select);
+
+        if (parts.length > 1) {
+          var span2 = document.createElement('span');
+          span2.innerHTML = parts[1] || '';
+          wrapper.appendChild(span2);
+        }
+
+        container.appendChild(wrapper);
+        blankIndex++;
+      });
+
+      document.getElementById('checkWF3').addEventListener('click', function() {
+        var correct = 0;
+        selects.forEach(function(sel, idx) {
+          if (sel.value === blankAnswers[idx]) {
+            correct++;
+            sel.className = 'correct';
+          } else {
+            sel.className = 'incorrect';
+          }
+        });
+        var fb = document.getElementById('wf3Feedback');
+        fb.innerHTML = '<p>You got <strong>' + correct + '</strong> out of 9 correct.</p>';
+        fb.style.display = 'block';
+        if (correct === 9) {
+          fb.innerHTML += '<p style="color:#065e93;font-weight:600;">Perfect!</p>';
+        }
+      });
+
+      document.getElementById('resetWF3').addEventListener('click', function() {
+        selects.forEach(function(sel) {
+          sel.value = '';
+          sel.className = '';
+        });
+        document.getElementById('wf3Feedback').innerHTML = '';
+        document.getElementById('wf3Feedback').style.display = 'none';
+      });
+    }
+
+    // ===== AS...AS PRACTICE =====
+    function initAsAs() {
+      var container = document.getElementById('asAsPractice');
+      var prompts = [
+        { text: 'Online courses are _____ (effective) traditional classes.', correct: 'as effective as' },
+        { text: 'Tablets are not _____ (expensive) they used to be.', correct: 'as expensive as' },
+        { text: 'Some students are _____ (motivated) others when learning online.', correct: 'as motivated as' },
+        { text: 'A laptop is _____ (reliable) a desktop computer.', correct: 'as reliable as' },
+        { text: '5G is _____ (fast) 4G.', correct: 'as fast as' }
+      ];
+      var allAnswers = ['as effective as', 'as expensive as', 'as motivated as', 'as reliable as', 'as fast as'];
+      var inputs = [];
+
+      container.innerHTML = '';
+
+      prompts.forEach(function(prompt, idx) {
+        var wrapper = document.createElement('div');
+        wrapper.className = 'wf-item';
+
+        var num = document.createElement('span');
+        num.textContent = (idx + 1) + '. ';
+        num.style.fontWeight = '600';
+        num.style.color = 'var(--al-baltic-blue)';
+        wrapper.appendChild(num);
+
+        var parts = prompt.text.split('_____');
+        var textSpan = document.createElement('span');
+        textSpan.innerHTML = parts[0];
+        wrapper.appendChild(textSpan);
+
+        var input = document.createElement('input');
+        input.type = 'text';
+        input.id = 'asas_' + idx;
+        input.placeholder = 'Type your answer...';
+        input.style.minWidth = '200px';
+        inputs.push(input);
+        wrapper.appendChild(input);
+
+        if (parts.length > 1) {
+          var afterSpan = document.createElement('span');
+          afterSpan.innerHTML = parts[1];
+          wrapper.appendChild(afterSpan);
+        }
+
+        container.appendChild(wrapper);
+      });
+
+      document.getElementById('checkAsAs').addEventListener('click', function() {
+        var correct = 0;
+        inputs.forEach(function(inp, idx) {
+          if (inp.value.trim().toLowerCase() === allAnswers[idx].toLowerCase()) {
+            correct++;
+            inp.className = 'correct';
+          } else {
+            inp.className = 'incorrect';
+          }
+        });
+        var fb = document.getElementById('asAsFeedback');
+        fb.innerHTML = '<p>You got <strong>' + correct + '</strong> out of 5 correct.</p>';
+        fb.style.display = 'block';
+        if (correct === 5) {
+          fb.innerHTML += '<p style="color:#065e93;font-weight:600;">Perfect!</p>';
+        }
+      });
+
+      document.getElementById('resetAsAs').addEventListener('click', function() {
+        inputs.forEach(function(inp) {
+          inp.value = '';
+          inp.className = '';
+        });
+        document.getElementById('asAsFeedback').innerHTML = '';
+        document.getElementById('asAsFeedback').style.display = 'none';
+      });
+    }
+
+    // ===== ARTICLES =====
+    function initArticles() {
+      var container = document.getElementById('articlesActivity');
+      var correctAnswers = ['', 'the', '', 'the', 'the', 'the', 'a', '', 'the', 'an', '', '', 'a', 'the', 'a'];
+      var options = ['', 'a', 'an', 'the'];
+      var selects = [];
+      var gapLabels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+
+      container.innerHTML = '';
+
+      gapLabels.forEach(function(num, idx) {
+        var wrapper = document.createElement('div');
+        wrapper.className = 'article-item';
+
+        var label = document.createElement('span');
+        label.className = 'gap-label';
+        label.textContent = num + '.';
+        wrapper.appendChild(label);
+
+        var select = document.createElement('select');
+        select.id = 'article_' + idx;
+
+        var opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Select...';
+        select.appendChild(opt);
+
+        var shuffled = options.slice();
+        for (var j = shuffled.length - 1; j > 0; j--) {
+          var k = Math.floor(Math.random() * (j + 1));
+          var temp = shuffled[j];
+          shuffled[j] = shuffled[k];
+          shuffled[k] = temp;
+        }
+
+        shuffled.forEach(function(art) {
+          var opt2 = document.createElement('option');
+          opt2.value = art;
+          opt2.textContent = art === '' ? '(none)' : art;
+          select.appendChild(opt2);
+        });
+
+        selects.push(select);
+        wrapper.appendChild(select);
+        container.appendChild(wrapper);
+      });
+
+      document.getElementById('checkArticles').addEventListener('click', function() {
+        var correct = 0;
+        selects.forEach(function(sel, idx) {
+          if (sel.value === correctAnswers[idx]) {
+            correct++;
+            sel.className = 'correct';
+          } else {
+            sel.className = 'incorrect';
+          }
+        });
+        var fb = document.getElementById('articlesFeedback');
+        fb.innerHTML = '<p>You got <strong>' + correct + '</strong> out of 15 correct.</p>';
+        fb.style.display = 'block';
+        if (correct === 15) {
+          fb.innerHTML += '<p style="color:#065e93;font-weight:600;">Perfect!</p>';
+        }
+      });
+
+      document.getElementById('resetArticles').addEventListener('click', function() {
+        selects.forEach(function(sel) {
+          sel.value = '';
+          sel.className = '';
+        });
+        document.getElementById('articlesFeedback').innerHTML = '';
+        document.getElementById('articlesFeedback').style.display = 'none';
+      });
+    }
+
+    // ===== INIT =====
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function() {
+        initNavigation();
+        initWF1();
+        initSuffixes();
+        initWF3();
+        initAsAs();
+        initArticles();
+      });
+    } else {
+      initNavigation();
+      initWF1();
+      initSuffixes();
+      initWF3();
+      initAsAs();
+      initArticles();
+    }
+  })();
+</script>
+</body>
+</html>
